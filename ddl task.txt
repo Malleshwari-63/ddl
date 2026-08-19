@@ -1,0 +1,249 @@
+Q1.Design a database schema to store employee information using appropriate DDL commands (CREATE, ALTER, DROP)
+
+
+CREATE DATABASE EmployeeDB;
+USE EmployeeDB;
+
+CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY,
+    EmployeeName VARCHAR(50) NOT NULL,
+    Department VARCHAR(30),
+    Salary DECIMAL(10,2)
+);
+
+DESC Employees;
+
++--------------+---------------+------+-----+---------+-------+
+| Field        | Type          | Null | Key | Default | Extra |
++--------------+---------------+------+-----+---------+-------+
+| EmployeeID   | int           | NO   | PRI | NULL    |       |
+| EmployeeName | varchar(50)   | NO   |     | NULL    |       |
+| Department   | varchar(30)   | YES  |     | NULL    |       |
+| Salary       | decimal(10,2) | YES  |     | NULL    |       |
++--------------+---------------+------+-----+---------+-------+
+
+Modify Table Structure (ALTER)
+
+ALTER TABLE Employees
+ADD Email VARCHAR(100);
+
+DESC Employees;
+
++--------------+---------------+------+-----+---------+-------+
+| Field        | Type          | Null | Key | Default | Extra |
++--------------+---------------+------+-----+---------+-------+
+| EmployeeID   | int           | NO   | PRI | NULL    |       |
+| EmployeeName | varchar(50)   | NO   |     | NULL    |       |
+| Department   | varchar(30)   | YES  |     | NULL    |       |
+| Salary       | decimal(10,2) | YES  |     | NULL    |       |
+| Email        | varchar(100)  | YES  |     | NULL    |       |
++--------------+---------------+------+-----+---------+-------+
+
+Drop the Table (DROP)
+
+DROP TABLE Employees;
+
+Q2.Create a table named "Employees" with the following columns: EmployeeID (primary key), Name, Department, Salary
+
+
+CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY,
+    Name VARCHAR(50) NOT NULL,
+    Department VARCHAR(30),
+    Salary DECIMAL(10,2)
+);
+
++------------+---------------+------+-----+---------+-------+
+| Field      | Type          | Null | Key | Default | Extra |
++------------+---------------+------+-----+---------+-------+
+| EmployeeID | int           | NO   | PRI | NULL    |       |
+| Name       | varchar(50)   | NO   |     | NULL    |       |
+| Department | varchar(30)   | YES  |     | NULL    |       |
+| Salary     | decimal(10,2) | YES  |     | NULL    |       |
++------------+---------------+------+-----+---------+-------+
+
+Q3.Insert at least 5 rows of sample data into the "Employees" table using DML commands (INSERT)
+
+
+INSERT INTO Employees (EmployeeID, Name, Department, Salary)
+VALUES
+(101, 'Rahul', 'IT', 60000),
+(102, 'Priya', 'HR', 45000),
+(103, 'Manoj', 'Marketing', 55000),
+(104, 'Sneha', 'Finance', 70000),
+(105, 'Meena', 'IT', 65000);
+
+SELECT * FROM Employees;
+
++------------+-------+------------+----------+
+| EmployeeID | Name  | Department | Salary   |
++------------+-------+------------+----------+
+|        101 | Rahul | IT         | 60000.00 |
+|        102 | Priya | HR         | 45000.00 |
+|        103 | Manoj | Marketing  | 55000.00 |
+|        104 | Sneha | Finance    | 70000.00 |
+|        105 | Meena | IT         | 65000.00 |
++------------+-------+------------+----------+
+
+Q4.Update the salary of a specific employee using the UPDATE command
+
+UPDATE Employees
+SET Salary = 65000
+WHERE EmployeeID = 101;
+
+SELECT * FROM Employees
+WHERE EmployeeID = 101;
+
++------------+-------+------------+----------+
+| EmployeeID | Name  | Department | Salary   |
++------------+-------+------------+----------+
+|        101 | Rahul | IT         | 65000.00 |
++------------+-------+------------+----------+
+
+Q5.Delete an employee record using the DELETE command
+
+DELETE FROM Employees
+WHERE EmployeeID = 102;
+
+SELECT * FROM Employees;
+
++------------+-------+------------+----------+
+| EmployeeID | Name  | Department | Salary   |
++------------+-------+------------+----------+
+|        101 | Rahul | IT         | 65000.00 |
+|        103 | Manoj | Marketing  | 55000.00 |
+|        104 | Sneha | Finance    | 70000.00 |
+|        105 | Meena | IT         | 65000.00 |
++------------+-------+------------+----------+
+
+Q6.Use the SELECT command to retrieve specific data from the "Employees" table, such as all employees in a particular department or all employees with a salary above a certain threshold
+
+SELECT * 
+FROM Employees
+WHERE Department = 'IT';
++------------+-------+------------+----------+
+| EmployeeID | Name  | Department | Salary   |
++------------+-------+------------+----------+
+|        101 | Rahul | IT         | 65000.00 |
+|        105 | Meena | IT         | 65000.00 |
++------------+-------+------------+----------+
+
+SELECT * 
+FROM Employees
+WHERE Salary > 60000;
+
++------------+-------+------------+----------+
+| EmployeeID | Name  | Department | Salary   |
++------------+-------+------------+----------+
+|        101 | Rahul | IT         | 65000.00 |
+|        104 | Sneha | Finance    | 70000.00 |
+|        105 | Meena | IT         | 65000.00 |
++------------+-------+------------+----------+
+
+SELECT Name, Salary
+FROM Employees;
+
++-------+----------+
+| Name  | Salary   |
++-------+----------+
+| Rahul | 65000.00 |
+| Manoj | 55000.00 |
+| Sneha | 70000.00 |
+| Meena | 65000.00 |
++-------+----------+
+
+SELECT *
+FROM Employees
+WHERE Department = 'Marketing';
+
++------------+-------+------------+----------+
+| EmployeeID | Name  | Department | Salary   |
++------------+-------+------------+----------+
+|        103 | Manoj | Marketing  | 55000.00 |
++------------+-------+------------+----------   +
+Q7.Provide the complete DDL and DML commands used to create, populate, and query the database, along with sample output for each query.
+
+1Q.DDL Commands — Create Database and Tables
+
+CREATE DATABASE companydb;
+
+USE companydb;
+
+CREATE TABLE Users (
+    user_id INT PRIMARY KEY,
+    username VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    phone VARCHAR(15),
+    bio VARCHAR(255),
+    registration_date DATE
+);
+
+INSERT INTO Users
+(user_id, username, email, phone, bio, registration_date)
+VALUES
+(1, 'Rahul', 'rahul@example.com', '9876543210',
+ 'Loves photography', '2026-01-15'),
+
+(2, 'Priya', 'priya@example.com', '9876543211',
+ 'Software Developer', '2026-02-10'),
+
+(3, 'Arjun', 'arjun@example.com', '9876543212',
+ 'Travel enthusiast', '2026-03-20'),
+
+(4, 'Sneha', 'sneha@example.com', '9876543213',
+ 'Food blogger', '2026-04-05'),
+
+(5, 'Kiran', 'kiran@example.com', '9876543214',
+ 'Music lover', '2026-05-12');
+
+SELECT * FROM Users;
+Database changed
+
+Query OK, 0 rows affected
+DESC Users;
+ 
++-------------------+--------------+------+-----+---------+-------+
+| Field             | Type         | Null | Key | Default | Extra |
++-------------------+--------------+------+-----+---------+-------+
+| user_id           | int          | NO   | PRI | NULL    |       |
+| username          | varchar(100) | NO   |     | NULL    |       |
+| email             | varchar(100) | YES  | UNI | NULL    |       |
+| phone             | varchar(15)  | YES  |     | NULL    |       |
+| bio               | varchar(255) | YES  |     | NULL    |       |
+| registration_date | date         | YES  |     | NULL    |       |
++-------------------+--------------+------+-----+---------+-------+
+6 rows in set
+
+2. DML Commands — Insert Data
+
+INSERT INTO Users
+(user_id, username, email, phone, bio, registration_date)
+VALUES
+(1, 'Rahul', 'rahul@example.com', '9876543210',
+ 'Loves photography', '2026-01-15'),
+
+(2, 'Priya', 'priya@example.com', '9876543211',
+ 'Software Developer', '2026-02-10'),
+
+(3, 'Arjun', 'arjun@example.com', '9876543212',
+ 'Travel enthusiast', '2026-03-20'),
+
+(4, 'Sneha', 'sneha@example.com', '9876543213',
+ 'Food blogger', '2026-04-05'),
+
+(5, 'Kiran', 'kiran@example.com', '9876543214',
+ 'Music lover', '2026-05-12');
+
+SELECT * FROM Users;
+ +---------+----------+---------------------+------------+--------------------+-------------------+
+| user_id | username | email               | phone      | bio                | registration_date |
++---------+----------+---------------------+------------+--------------------+-------------------+
+| 1       | Rahul    | rahul@example.com   | 9876543210 | Loves photography  | 2026-01-15        |
+| 2       | Priya    | priya@example.com   | 9876543211 | Software Developer | 2026-02-10        |
+| 3       | Arjun    | arjun@example.com   | 9876543212 | Travel enthusiast  | 2026-03-20        |
+| 4       | Sneha    | sneha@example.com   | 9876543213 | Food blogger       | 2026-04-05        |
+| 5       | Kiran    | kiran@example.com   | 9876543214 | Music lover        | 2026-05-12        |
++---------+----------+---------------------+------------+--------------------+-------------------+
+
+
+
